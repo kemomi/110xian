@@ -1,6 +1,12 @@
 # 遥遥领先前端语音模拟
 
-基于 Vue 3 + Vite 的趣味演示项目，点击页面元素即可播放单次语音音频。
+基于 Vue 3 + Vite 的纯前端交互演示项目。点击页面元素即可播放“遥遥领先”音频，已优化为 GitHub Pages 静态站点。
+
+## 访问地址
+
+该项目已配置为 GitHub Pages 托管：
+
+- https://kemomi.github.io/110xian
 
 ## 功能一览
 
@@ -72,11 +78,25 @@ npm run dev
 http://localhost:5173
 ```
 
+## 部署到 GitHub Pages
+
+已添加 `gh-pages` 部署支持。运行以下命令即可构建并将静态站点发布到 GitHub Pages：
+
+```bash
+npm run deploy
+```
+
+如果你已经手动设置了 GitHub Pages，站点将发布到：
+
+```text
+https://kemomi.github.io/110xian
+```
+
 ## 说明
 
-- `src/utils/audio.js` 负责加载多个音频文件，并提供通用播放函数。
-- 页面组件通过 `vue-router` 路由切换。
-- 已注册路由：`/phone`、`/car`、`/cat`。
+- `vite.config.js` 已配置 `base: '/110xian/'`，以确保 GitHub Pages 上的静态资源路径正确。
+- `package.json` 添加了 `homepage` 字段和 `deploy` 脚本。
+- `src/router/index.js` 使用 `createWebHashHistory(import.meta.env.BASE_URL)`，适配 GitHub Pages 的路由路径。
 
 ## 贡献指南
 
